@@ -715,24 +715,14 @@ let pendingAction=null;
 const FORM_DATA=[
 
 {
-id:"dmt",
-title:"DAILY MEETING",
-icon:"users",
-children:[
-    {name:"Mechanic Activity",link:"https://mechanic-activity.netlify.app/"},
-    {name:"Breakdown Information",link:"#"}
-]
-},
-
-{
 id:"lph",
 title:"Laporan Pemeriksaan Harian (LPH)",
 icon:"truck",
 children:[
-    {name:"LPH Wheel Loader",link:"https://forms.gle/YzV3hmmFSSiUAZkJ9"},
-    {name:"LPH Forklift",link:"https://forms.gle/E6btWm7G5YxrQkyt8"},
-    {name:"LPH Dumptruck",link:"https://forms.gle/57WPzJ2LUxqCPtXMA"},
-    {name:"LPH Excavator",link:"https://forms.gle/G7uFHthvNmU6ubNP8"}
+    {name:"LPH Wheel Loader",doc:"TSI-MK-F-016",link:"https://forms.gle/YzV3hmmFSSiUAZkJ9"},
+    {name:"LPH Forklift",doc:"TSI-MK-F-015",link:"https://forms.gle/E6btWm7G5YxrQkyt8"},
+    {name:"LPH Dumptruck",doc:"TSI-MK-F-017",link:"https://forms.gle/57WPzJ2LUxqCPtXMA"},
+    {name:"LPH Excavator",doc:"TSI-MK-F-019",link:"https://forms.gle/G7uFHthvNmU6ubNP8"}
 ]
 },
 
@@ -741,7 +731,7 @@ id:"rjo",
 title:"Repair Job Order (RJO)",
 icon:"wrench",
 children:[
-    {name:"Buka Form RJO",link:"https://forms.gle/FrSktMFs83bHhPZ39"}
+    {name:"Buka Form RJO",doc:"TSI-MK-F-012",link:"https://forms.gle/FrSktMFs83bHhPZ39"}
 ]
 },
 
@@ -750,10 +740,10 @@ id:"ciu",
 title:"Checklist Inspection Unit",
 icon:"clipboard-check",
 children:[
-    {name:"CIU Dumptruck",link:"https://forms.gle/2wLcpNpDGGmeWpZy8"},
-    {name:"CIU Excavator",link:"https://forms.gle/DXk1yQVa4rns8p6h9"},
-    {name:"CIU Forklift",link:"https://forms.gle/4G3usE7nUZyq9xNe8"},
-    {name:"CIU Wheel Loader",link:"https://forms.gle/vGaa6pGjcM16MWqk7"}
+    {name:"CIU Dumptruck",doc:"TSI-MK-F-002",link:"https://forms.gle/2wLcpNpDGGmeWpZy8"},
+    {name:"CIU Excavator",doc:"TSI-MK-F-004",link:"https://forms.gle/DXk1yQVa4rns8p6h9"},
+    {name:"CIU Forklift",doc:"TSI-MK-F-005, 006, 007",link:"https://forms.gle/4G3usE7nUZyq9xNe8"},
+    {name:"CIU Wheel Loader",doc:"TSI-MK-F-003",link:"https://forms.gle/vGaa6pGjcM16MWqk7"}
 ]
 },
 
@@ -762,10 +752,10 @@ id:"cps",
 title:"Checklist Periodic Service",
 icon:"calendar-clock",
 children:[
-    {name:"CPS Dumptruck",link:"https://docs.google.com/forms/d/e/1FAIpQLSehLV9Z9ppLAuyWTHd_RpS9OgxXwz7cH6Jv4m3Ov6QeV0ccRA/viewform"},
-    {name:"CPS Excavator",link:"https://docs.google.com/forms/d/e/1FAIpQLScZVERcQ1GFS29_DTR3YkNiGUqf99O-u-On0PG24hrfFojs-g/viewform"},
-    {name:"CPS Forklift",link:"https://forms.gle/a7Jc7ftTzzhdEeYV6"},
-    {name:"CPS Wheel Loader",link:"https://docs.google.com/forms/d/e/1FAIpQLScOD63w9xuMoalEdYcU6YiQIUHbtkBNUT8Me8TpujUrO9jnNg/viewform"}
+    {name:"CPS Dumptruck",doc:"TSI-MK-F-049",link:"https://docs.google.com/forms/d/e/1FAIpQLSehLV9Z9ppLAuyWTHd_RpS9OgxXwz7cH6Jv4m3Ov6QeV0ccRA/viewform"},
+    {name:"CPS Excavator",doc:"TSI-MK-F-047",link:"https://docs.google.com/forms/d/e/1FAIpQLScZVERcQ1GFS29_DTR3YkNiGUqf99O-u-On0PG24hrfFojs-g/viewform"},
+    {name:"CPS Forklift",doc:"TSI-MK-F-050",link:"https://forms.gle/a7Jc7ftTzzhdEeYV6"},
+    {name:"CPS Wheel Loader",doc:"TSI-MK-F-048",link:"https://docs.google.com/forms/d/e/1FAIpQLScOD63w9xuMoalEdYcU6YiQIUHbtkBNUT8Me8TpujUrO9jnNg/viewform"}
 ]
 },
 
@@ -774,11 +764,11 @@ id:"cim",
 title:"Checklist Inspection Machine",
 icon:"settings",
 children:[
-    {name:"CIM Compressor",link:"https://docs.google.com/forms/d/e/1FAIpQLSfyypoY9V594bImNv6T8HWWBcyG2JS57-p5UTASWKikPOr5rQ/viewform"},
-    {name:"CIM Crane",link:"https://docs.google.com/forms/d/e/1FAIpQLSfSHoHSzp5iQGtbVtym4ziVhKhdbxpmViC096GAUZhL_pRQKg/viewform"},
-    {name:"CIM Grinding Machine",link:"https://docs.google.com/forms/d/e/1FAIpQLSeI5LUWrA4UgcozFcHS55CoPXlhwZZZxtLrm66CGM6YVEuBlQ/viewform"},
-    {name:"CIM Tabung Bertekanan",link:"https://docs.google.com/forms/d/e/1FAIpQLSe7_60xawLnhab7h9kbxleRyQgYvfWSalDuoujIbrudiChTXA/viewform"},
-    {name:"CIM Welding Machine",link:"https://docs.google.com/forms/d/e/1FAIpQLSejNr0h2V1w6cjxFRkvj4p7kJ7EKGWWRzVBreuxkPMpy2cbUQ/viewform"}
+    {name:"CIM Compressor",doc:"TSI-MK-F-032",link:"https://docs.google.com/forms/d/e/1FAIpQLSfyypoY9V594bImNv6T8HWWBcyG2JS57-p5UTASWKikPOr5rQ/viewform"},
+    {name:"CIM Crane",doc:"TSI-MK-F-034",link:"https://docs.google.com/forms/d/e/1FAIpQLSfSHoHSzp5iQGtbVtym4ziVhKhdbxpmViC096GAUZhL_pRQKg/viewform"},
+    {name:"CIM Grinding Machine",doc:"TSI-MK-F-035",link:"https://docs.google.com/forms/d/e/1FAIpQLSeI5LUWrA4UgcozFcHS55CoPXlhwZZZxtLrm66CGM6YVEuBlQ/viewform"},
+    {name:"CIM Tabung Bertekanan",doc:"TSI-MK-F-044",link:"https://docs.google.com/forms/d/e/1FAIpQLSe7_60xawLnhab7h9kbxleRyQgYvfWSalDuoujIbrudiChTXA/viewform"},
+    {name:"CIM Welding Machine",doc:"TSI-MK-F-033",link:"https://docs.google.com/forms/d/e/1FAIpQLSejNr0h2V1w6cjxFRkvj4p7kJ7EKGWWRzVBreuxkPMpy2cbUQ/viewform"}
 ]
 },
 
@@ -787,8 +777,8 @@ id:"usa",
 title:"Usage & Activity",
 icon:"history",
 children:[
-    {name:"Checklist Oil Usage",link:"https://docs.google.com/forms/d/e/1FAIpQLSfIV1S2Ax2uicpA5AqRDoOPuw0m4lo9VKXP2nS7jtvoB_JMpQ/viewform"},
-    {name:"Greasing Activity",link:"https://docs.google.com/forms/d/e/1FAIpQLSeeLpDCfQ2Vj6Wjkx4JCj0sjM2wFSQGb40LqlO6z0YccAMMdw/viewform"}
+    {name:"Checklist Oil Usage",doc:"TSI-MK-F-011",link:"https://docs.google.com/forms/d/e/1FAIpQLSfIV1S2Ax2uicpA5AqRDoOPuw0m4lo9VKXP2nS7jtvoB_JMpQ/viewform"},
+    {name:"Greasing Activity",doc:"TSI-MK-F-013",link:"https://docs.google.com/forms/d/e/1FAIpQLSeeLpDCfQ2Vj6Wjkx4JCj0sjM2wFSQGb40LqlO6z0YccAMMdw/viewform"}
 ]
 },
 
@@ -799,7 +789,7 @@ icon:"alert-octagon",
 restricted:true,
 description:"Form repair unit kerusakan fatal/berbahaya.",
 children:[
-    {name:"Buka Form ETR",link:"https://forms.gle/7U7vn9yzpCDWP3nW7"}
+    {name:"Buka Form ETR",doc:"TSI-MK-F-009",link:"https://forms.gle/7U7vn9yzpCDWP3nW7"}
 ]
 }
 
@@ -1087,7 +1077,10 @@ function renderForms(){
                 <span class="bg-white text-amber-500 p-1.5 rounded-lg shadow-sm shrink-0">
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </span>
-                <span>${escapeHtml(item.name)}</span>
+                <span class="flex flex-col">
+                    <span>${escapeHtml(item.name)}</span>
+                    ${item.doc?`<span class="text-[10px] font-bold text-slate-400 tracking-wide">${escapeHtml(item.doc)}</span>`:''}
+                </span>
             `;
 
             btn.onclick=event=>{
