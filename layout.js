@@ -527,3 +527,115 @@ window.addEventListener('load',function(){
 });
 
 })();
+
+
+/* =========================================================
+   LOGIN MENU LAPORAN
+   - Semua halaman selain index.html meminta login (popup)
+   - Index.html & menu formulir tetap publik
+   - Login dicek ke Apps Script (sheet Login)
+   - Sesi tersimpan di browser sampai tab ditutup / habis 8 jam
+========================================================= */
+
+(function(){
+
+const LOGIN_URL='https://script.google.com/macros/s/AKfycbyOi4L-xtjJoZnHhCf5uNCeuxQTEMTXp2ID_RYZO8goh3JeAHggtQ1cRc0l5bqHJzG3pA/exec';
+const KEY='tsi:login';
+
+/* Dipakai index.html: klik laporan cukup membuka halaman tujuan */
+window.TSI_AUTH={
+    go:function(url){ window.location.href=url; }
+};
+
+const page=location.pathname.split('/').pop()||'index.html';
+
+function loggedIn(){
+    try{
+        const s=JSON.parse(sessionStorage.getItem(KEY)||'null');
+        return !!(s&&s.exp&&s.exp>Date.now());
+    }catch(e){ return false; }
+}
+
+if(page==='index.html'||loggedIn()) return;
+
+const style=document.createElement('style');
+style.id='loginStyle';
+style.textContent=`
+    #loginLayer{position:fixed;inset:0;z-index:5000;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,sans-serif}
+    #loginBox{width:min(380px,100%);background:#fff;border-radius:22px;padding:26px;box-shadow:0 25px 60px rgba(15,23,42,.3)}
+    #loginBox .lb-title{font-size:18px;font-weight:900;color:#1e293b}
+    #loginBox .lb-sub{font-size:11px;color:#64748b;font-weight:600;margin-top:4px;line-height:1.5}
+    #loginBox label{display:block;font-size:10px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+    #loginBox input{width:100%;margin-top:6px;padding:11px 13px;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:13px;font-weight:600;color:#1e293b;outline:none}
+    #loginBox input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+    #loginBox .lb-error{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:700}
+    #loginBox .lb-actions{display:flex;gap:8px;margin-top:18px}
+    #loginBox .lb-btn{flex:1;padding:12px;border:none;border-radius:12px;background:#1e3a8a;color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 5px 12px rgba(30,58,138,.18)}
+    #loginBox .lb-btn:hover{background:#1d4ed8}
+    #loginBox .lb-btn:disabled{opacity:.6;cursor:wait}
+    #loginBox .lb-home{flex:1;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;color:#475569;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;display:none}
+    #loginBox .lb-home:hover{background:#f1f5f9;color:#1e3a8a}
+`;
+document.head.appendChild(style);
+
+const layer=document.createElement('div');
+layer.id='loginLayer';
+layer.innerHTML=`
+    <form id="loginBox">
+        <div class="lb-title">Login Menu Laporan</div>
+        <div class="lb-sub">Masukkan username dan password untuk membuka laporan.</div>
+        <label for="lbUser">Username</label>
+        <input id="lbUser" type="text" autocomplete="username" required>
+        <label for="lbPass">Password</label>
+        <input id="lbPass" type="password" autocomplete="current-password" required>
+        <div id="lbError" class="lb-error"></div>
+        <div class="lb-actions">
+            <button id="lbBtn" type="submit" class="lb-btn">Masuk</button>
+            <button id="lbHome" type="button" class="lb-home">Keluar ke halaman utama</button>
+        </div>
+    </form>
+`;
+document.body.appendChild(layer);
+
+const form=document.getElementById('loginBox');
+const btn=document.getElementById('lbBtn');
+const err=document.getElementById('lbError');
+const homeBtn=document.getElementById('lbHome');
+
+homeBtn.onclick=function(){ window.location.href='index.html'; };
+
+form.addEventListener('submit',function(e){
+
+    e.preventDefault();
+
+    btn.disabled=true;
+    btn.textContent='Memeriksa...';
+    err.style.display='none';
+
+    fetch(LOGIN_URL,{
+        method:'POST',
+        body:JSON.stringify({
+            user:document.getElementById('lbUser').value,
+            pass:document.getElementById('lbPass').value
+        })
+    })
+    .then(r=>r.json())
+    .then(j=>{
+        if(!j||j.success!==true) throw new Error(j&&j.error?j.error:'Login gagal.');
+        sessionStorage.setItem(KEY,JSON.stringify({exp:j.exp,user:j.user}));
+        layer.remove();
+        style.remove();
+    })
+    .catch(error=>{
+        err.textContent=error.message||'Login gagal, coba lagi.';
+        err.style.display='block';
+        btn.textContent='Coba lagi';
+        homeBtn.style.display='block';
+    })
+    .finally(()=>{ btn.disabled=false; });
+
+});
+
+setTimeout(function(){ document.getElementById('lbUser').focus(); },50);
+
+})();
